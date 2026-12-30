@@ -185,11 +185,12 @@ test.describe("Cardly Add-ons / Plugin System E2E", () => {
 
     const reviewerSlot = page.locator('[data-plugin-slot="reviewer:actions"]');
     const badge = reviewerSlot.locator(".cardly-streak-badge");
-    await expect(badge).toContainText("0 reviewed");
+    await expect(badge).toContainText(/\d+ reviewed/);
+    const reviewedBefore = Number((await badge.innerText()).match(/(\d+) reviewed/)![1]);
 
     await page.getByRole("button", { name: /Show Answer/ }).click();
     await page.locator("button.ease-btn", { hasText: "Good" }).click();
-    await expect(badge).toContainText("1 reviewed");
+    await expect(badge).toContainText(`${reviewedBefore + 1} reviewed`);
 
     await page.keyboard.press("Control+Shift+A");
     await expect(addonsWindow).toBeVisible();
@@ -206,7 +207,7 @@ test.describe("Cardly Add-ons / Plugin System E2E", () => {
     await addonsWindow.getByRole("button", { name: "Toggle Enabled" }).click();
     await addonsWindow.getByRole("button", { name: "Close" }).click();
 
-    await expect(badge).toContainText("1 reviewed");
+    await expect(badge).toContainText(`${reviewedBefore + 1} reviewed`);
     expect(errors).toEqual([]);
   });
 
@@ -558,7 +559,7 @@ test.describe("Cardly Add-ons / Plugin System E2E", () => {
     // Clean up Review Heatmap plugin
     await page.keyboard.press("Control+Shift+A");
     await expect(addonsWindow).toBeVisible();
-    const row = addonsWindow.locator(".addon-item", { hasText: "Review Heatmap" });
+    const row = addonsWindow.getByRole("option", { name: "Review Heatmap v1.0.0", exact: true });
     await row.click();
     await addonsWindow.getByRole("button", { name: "Delete" }).click();
     const confirmDialog = page.locator(".modal-window", { hasText: "Delete Add-on" });

@@ -88,7 +88,7 @@ Desktop Anki is reliable, but requires installing Python and Qt dependencies on 
 
 Cardly gives you a complete, self-hosted web workspace running on your own server:
 
-- **Official Anki Rust Core (`rslib`, Anki 26.09.4)**: We do not approximate or rewrite spaced repetition algorithms in JavaScript. Interval calculation, fuzzing, retention curves, and the **FSRS-6 scheduler, same as upstream Anki 26.09.4** (backward compatible with older FSRS v4/v5 parameters) run through upstream Anki Rust code.
+- **Official Anki Rust Core (`rslib`, Anki 26.11)**: We do not approximate or rewrite spaced repetition algorithms in JavaScript. Interval calculation, fuzzing, retention curves, and the **FSRS-6 scheduler, same as upstream Anki 26.11** (backward compatible with older FSRS v4/v5 parameters) run through upstream Anki Rust code.
 - **Desktop-Grade Card Browser**: Virtualized 3-pane browser built for large collections (100,000+ notes). Supports Anki search queries (`deck:`, `tag:`, `is:due`, `prop:reps>5`), saved searches, and batch operations (suspend, tag, find & replace, export).
 - **Built-in Sync Server**: Uses Anki's own sync protocol (`/sync/*` and `/msync/*`, verified with Anki Desktop). AnkiDroid and AnkiMobile: not yet tested, reports welcome (see [docs/SYNC_TESTING.md](docs/SYNC_TESTING.md)).
 - **In-Browser FSRS Optimizer**: Train personalized 21-parameter FSRS-6 weights (or keep existing 17/19-parameter FSRS v4/v5 weights) and run retention simulations directly from your review logs.
@@ -120,7 +120,7 @@ Cardly gives you a complete, self-hosted web workspace running on your own serve
 | :--- | :--- | :--- | :--- |
 | **Environment** | Local desktop (Python / PyQt6) | Proprietary cloud service | Self-hosted web app & PWA |
 | **Core Scheduling** | Upstream `rslib` (Rust) | Custom web backend | Upstream `rslib` (Rust) linked directly |
-| **FSRS-6** | Scheduler + Optimizer + Simulator | Review only | Scheduler + Optimizer + Simulator (same as Anki 26.09.4) |
+| **FSRS-6** | Scheduler + Optimizer + Simulator | Review only | Scheduler + Optimizer + Simulator (same as Anki 26.11) |
 | **Card Browser** | Full 3-pane browser | Basic search list | Full 3-pane virtualized browser |
 | **Template Editor** | Split HTML/CSS editor | Limited | Split HTML/CSS editor with live preview |
 | **Math & Media** | MathJax, LaTeX, audio/video | MathJax, basic audio | MathJax 3, HTML5 audio/video, Web TTS |

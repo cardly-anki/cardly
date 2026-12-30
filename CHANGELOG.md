@@ -4,6 +4,10 @@ All notable changes to Cardly will be documented in this file.
 
 ## [Unreleased]
 
+### Anki 26.11
+- Updated the upstream Anki core and embedded web assets from 26.09.4 to 26.11.
+- Regenerated the protobuf descriptors used by the server.
+
 ### FSRS-6 Verification, Claims Audit & Mobile Polish (2026-11-25)
 - **FSRS-6 & Upstream Anki `26.09.4`:**
   - Verified `anki-upstream` (`26.09.4`, `fsrs 6.6.2`) includes FSRS-6 (21 parameters) with backward compatibility for FSRS v4/v5 parameters.
