@@ -30,6 +30,18 @@ env:
   PROTOC_BINARY: /usr/bin/protoc
 
 jobs:
+  docker-build:
+    name: Docker Image Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Build Docker image
+        run: docker build -t cardly:ci .
+
   submodule-pin-check:
     name: Check anki-upstream Submodule Pin
     runs-on: ubuntu-latest
