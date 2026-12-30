@@ -1,6 +1,6 @@
 # Cardly AI Card Generator Guide
 
-> **Cardly AI Card Generator** turns lecture transcripts, textbook excerpts, research articles, and photos/diagrams into clean, atomic spaced repetition flashcards for the **FSRS-6** scheduler (same as upstream Anki 26.09.4).
+> **Cardly AI Card Generator** turns lecture transcripts, textbook excerpts, research articles, and photos/diagrams into clean, atomic spaced repetition flashcards for the **FSRS-6** scheduler (same as upstream Anki 26.11).
 
 ---
 

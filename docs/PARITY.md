@@ -1,6 +1,6 @@
 # Cardly — Feature Parity Checklist
 
-Built on upstream **Anki `26.09.4`** (`rslib`, `fsrs 6.6.2` / **FSRS-6** with backward compatibility for FSRS v4/v5 parameters).
+Built on upstream **Anki `26.11`** (`rslib`, `fsrs 6.6.2` / **FSRS-6** with backward compatibility for FSRS v4/v5 parameters).
 
 Status legend:
 - `done` — Implemented and verified against Desktop Anki (screenshots & tests).

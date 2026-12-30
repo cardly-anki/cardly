@@ -558,7 +558,7 @@ test.describe("Cardly Add-ons / Plugin System E2E", () => {
     // Clean up Review Heatmap plugin
     await page.keyboard.press("Control+Shift+A");
     await expect(addonsWindow).toBeVisible();
-    const row = addonsWindow.locator(".addon-item", { hasText: "Review Heatmap" });
+    const row = addonsWindow.locator(".addon-item", { hasText: /^Review Heatmap\s+v/ });
     await row.click();
     await addonsWindow.getByRole("button", { name: "Delete" }).click();
     const confirmDialog = page.locator(".modal-window", { hasText: "Delete Add-on" });
